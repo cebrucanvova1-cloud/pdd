@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Экзамен ПДД</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1453c8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -204,7 +206,7 @@ function home(){
  <h2>Темы</h2>
  <div class="topics">${TOPICS.map((t,i)=>{const qs=BY[i+1]||[],o=qs.filter(q=>learned(q.id)).length,b=qs.filter(q=>st.s[q.id]&&st.s[q.id].l===0).length;
   return `<button class="topic" data-topic="${i+1}"><span class="num">${i+1}</span><span><b>${t}</b><small>${qs.length} ${pl(qs.length,'вопрос','вопроса','вопросов')}${b?' · ошибок: '+b:''}</small><span class="tbar"><i style="width:${o/qs.length*100}%;background:var(--ok)"></i><i style="width:${b/qs.length*100}%;background:var(--bad)"></i></span></span><span class="pct">${Math.round(o/qs.length*100)}%</span></button>`}).join('')}</div>
- <p class="note">${SYNC==='cloud'?'Прогресс сохраняется в вашем аккаунте Claude и виден на любом устройстве.':'Прогресс сохраняется в этом браузере на этом устройстве. Чтобы он не терялся, всегда открывайте сайт в одном и том же браузере и не очищайте его данные.'} Названия тем даны по содержанию вопросов. <button class="danger" id="reset">Сбросить прогресс</button></p>
+ <p class="note">${SYNC==='cloud'?'Прогресс сохраняется в вашем аккаунте Claude и виден на любом устройстве.':'Прогресс сохраняется в этом браузере на этом устройстве. Чтобы он не терялся, всегда открывайте сайт в одном и том же браузере и не очищайте его данные.'} <span id="off">${offTxt()}</span> Названия тем даны по содержанию вопросов. <button class="danger" id="reset">Сбросить прогресс</button></p>
  </main>`;
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  app.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>go('t'+b.dataset.topic));
@@ -322,6 +324,17 @@ addEventListener('keydown',e=>{if(!run||run.done||e.target.tagName==='INPUT')ret
 addEventListener('hashchange',route);
 Promise.all([fetch('questions.json').then(r=>r.json()),fetch('tickets.json').then(r=>r.json())]).then(([d,t])=>{Q=d;TK=t;NT=t.length;V=d.filter(q=>!q.h);V.forEach(q=>(BY[q.t]=BY[q.t]||[]).push(q));route();cloud()}).catch(()=>{app.innerHTML='<div class="loading">Не удалось загрузить вопросы. Обновите страницу.</div>'});
 }
+
+const NP=137;let OFF={n:0,ok:false,run:false,err:false};
+function offTxt(){if(!('caches' in window)||!('serviceWorker' in navigator))return '';if(OFF.ok)return '✓ Всё скачано на телефон: сайт работает и без интернета.';if(OFF.err)return 'Не удалось скачать всё для работы без интернета. Докачаю, когда снова будет интернет.';return 'Скачиваю вопросы и картинки на телефон для работы без интернета: '+Math.round(OFF.n/NP*100)+'%…'}
+function offShow(){const el=document.getElementById('off');if(el)el.textContent=offTxt()}
+async function offline(){if(OFF.run||!('caches' in window)||!('serviceWorker' in navigator))return;OFF.run=true;OFF.err=false;
+ try{const c=await caches.open('pdd-packs-v1');const need=[];for(let i=0;i<NP;i++){if(await c.match(new URL('p/'+i+'.json',location.href).href))OFF.n++;else need.push(i)}offShow();
+  let k=0;const worker=async()=>{while(k<need.length){const i=need[k++];const u=new URL('p/'+i+'.json',location.href).href;try{const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r);OFF.n++;offShow()}catch(e){OFF.err=true}}};
+  await Promise.all([worker(),worker(),worker()]);OFF.ok=OFF.n>=NP;if(OFF.ok)OFF.err=false;
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){OFF.err=true}
+ OFF.run=false;offShow()}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').then(()=>offline()).catch(()=>{});addEventListener('online',()=>{if(!OFF.ok){OFF.n=0;offline()}})}
 </script>
 </body>
 </html>
