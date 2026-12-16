@@ -6,9 +6,12 @@
 <title>Экзамен ПДД</title>
 <link rel="icon" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ПДД">
+<link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#1453c8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f4f6,#111316);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#15181d,#eef0f3);--mute:light-dark(#5d6470,#9aa2ad);
@@ -331,7 +334,8 @@ function offShow(){const el=document.getElementById('off');if(el)el.textContent=
 async function offline(){if(OFF.run||!('caches' in window)||!('serviceWorker' in navigator))return;OFF.run=true;OFF.err=false;
  try{const c=await caches.open('pdd-packs-v1');const need=[];for(let i=0;i<NP;i++){if(await c.match(new URL('p/'+i+'.json',location.href).href))OFF.n++;else need.push(i)}offShow();
   let k=0;const worker=async()=>{while(k<need.length){const i=need[k++];const u=new URL('p/'+i+'.json',location.href).href;try{const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r);OFF.n++;offShow()}catch(e){OFF.err=true}}};
-  await Promise.all([worker(),worker(),worker()]);OFF.ok=OFF.n>=NP;if(OFF.ok)OFF.err=false;
+  await Promise.all([worker(),worker(),worker()]);const cc=await caches.open('pdd-core-v2');for(const f of ['./','index.html','questions.json','tickets.json']){try{if(!await cc.match(f)){const r=await fetch(f,{cache:'reload'});if(r.ok&&!r.redirected)await cc.put(f,r);else OFF.err=true}}catch(e){OFF.err=true}}
+  OFF.ok=OFF.n>=NP&&!OFF.err;
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){OFF.err=true}
  OFF.run=false;offShow()}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').then(()=>offline()).catch(()=>{});addEventListener('online',()=>{if(!OFF.ok){OFF.n=0;offline()}})}
