@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Экзамен ПДД</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4f6,#111316);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#15181d,#eef0f3);--mute:light-dark(#5d6470,#9aa2ad);
+--line:light-dark(#e2e5ea,#2a2f36);--road:#22262c;--blue:#1453c8;--blue2:light-dark(#e8effc,#16233d);--yel:#ffc928;
+--ok:light-dark(#11804a,#3ccf86);--okbg:light-dark(#e5f6ec,#0f2c1e);--bad:light-dark(#c8262c,#ff6b6b);--badbg:light-dark(#fde9e9,#361617)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+/* header */
+header{background:var(--road);color:#fff;position:relative;overflow:hidden}
+header .wrap{padding-top:22px;padding-bottom:26px;position:relative;z-index:1}
+header::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:6px;background:repeating-linear-gradient(90deg,var(--yel) 0 44px,transparent 44px 80px);opacity:.9}
+.brand{display:flex;align-items:center;gap:12px}
+.sign{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px var(--bad) inset}
+.sign b{font-weight:800;font-size:15px;color:#111}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+.sub{color:#c5cad2;margin:6px 0 0;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.stat{background:#2d323a;border-radius:14px;padding:12px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:800}
+.stat span{font-size:13px;color:#b9bfc8}
+.bar{height:8px;background:#3a4049;border-radius:99px;overflow:hidden;margin-top:14px;display:flex}
+.bar i{display:block;height:100%}
+/* modes */
+main{padding-bottom:40px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:118px;transition:transform .12s}
+.mode:active{transform:scale(.98)}
+.mode.big{grid-column:1/-1;background:var(--blue);color:#fff;border-color:var(--blue);flex-direction:row;align-items:center;gap:16px}
+.mode.big p{color:#d6e2fb}
+.mode.big.tk{background:var(--road);border-color:var(--road)}
+.mode.big.tk .ico{background:var(--yel)}.mode.big.tk .ico svg{stroke:#111}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:14px}
+.tk1{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.tk1 b{font-size:22px;line-height:1.1}.tk1 small{font-size:13px;color:var(--mute);line-height:1.2}
+.tk1.ok{border-color:var(--ok);background:var(--okbg)}.tk1.ok small{color:var(--ok)}
+.tk1.no{border-color:var(--bad);background:var(--badbg)}.tk1.no small{color:var(--bad)}
+.tsum{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--mute);font-size:15px}.tsum b{color:var(--ink);font-size:20px}
+.mode.srch{flex-direction:row;align-items:center;min-height:0;width:100%;margin-top:12px;color:var(--mute);gap:12px}
+.mode h3{margin:0;font-size:18px;line-height:1.2}
+.mode p{margin:0;color:var(--mute);font-size:14px}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--blue2);display:grid;place-items:center;flex:none}
+.big .ico{width:56px;height:56px;background:#fff2;border-radius:16px}
+.ico svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.big .ico svg{stroke:#fff;width:30px;height:30px}
+h2{font-size:22px;margin:28px 0 10px;line-height:1.2}
+.topics{display:grid;gap:8px}
+.topic{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left}
+.num{width:40px;height:40px;border-radius:10px;background:var(--blue2);color:var(--blue);font-weight:800;display:grid;place-items:center}
+:root[data-theme=dark] .num,:root[data-theme=dark] .ico svg{color:#8fb3ff;stroke:#8fb3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .num{color:#8fb3ff}:root:not([data-theme=light]) .ico svg{stroke:#8fb3ff}}
+.topic b{font-weight:600;display:block;line-height:1.25}
+.topic small{color:var(--mute);font-size:13px}
+.tbar{height:5px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden;display:flex}
+.tbar i{height:100%}
+.pct{font-weight:700;font-size:15px;color:var(--mute)}
+.note{color:var(--mute);font-size:13px;margin-top:22px}
+.danger{color:var(--bad);text-decoration:underline;font-size:13px;padding:8px 0}
+/* quiz */
+.qtop{position:sticky;top:0;z-index:5;background:var(--road);color:#fff}
+.qtop .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.back{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-left:-8px}
+.back svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.4}
+.qtitle{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;background:#ffffff1a;padding:6px 10px;border-radius:10px}
+.timer.low{background:var(--bad);color:#fff}
+.dots{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.dots::-webkit-scrollbar{display:none}
+.dot{flex:none;width:34px;height:34px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600}
+.dot.cur{border:2px solid var(--blue)}
+.dot.ans{background:var(--blue2)}
+.dot.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dot.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.prog{height:4px;background:#ffffff22}.prog i{display:block;height:100%;background:var(--yel);transition:width .2s}
+.qcard{margin-top:12px}
+.pic{border-radius:16px;overflow:hidden;background:#0002;display:block;width:100%;padding:0;position:relative}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+.pic .zoom{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;border-radius:8px;font-size:12px;padding:3px 8px}
+.meta{color:var(--mute);font-size:13px;margin:14px 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fav{display:flex;align-items:center;gap:4px;padding:6px 8px;margin:-6px -8px;border-radius:8px;color:var(--mute)}
+.fav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.fav.on{color:#e0a500}.fav.on svg{fill:currentColor}
+.qtext{font-size:clamp(19px,4.6vw,22px);font-weight:700;line-height:1.3;margin:0 0 14px}
+.ans{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16.5px;line-height:1.4;min-height:56px;transition:border-color .12s,background .12s}
+.opt .k{width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px;margin-top:-4px}
+@media(hover:hover){.opt:not([disabled]):hover{border-color:var(--blue)}}
+.opt.sel{border-color:var(--blue);background:var(--blue2)}
+.opt.sel .k{background:var(--blue);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.expl{margin-top:14px;border-radius:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok)}
+.expl.no{border-left-color:var(--bad)}
+.expl h4{margin:0 0 6px;font-size:17px}
+.expl p{margin:0 0 6px;white-space:pre-line}
+.expl img{max-height:60px;vertical-align:middle}
+.nav{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:20px 0 calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;margin-top:6px}
+.btn{flex:1;min-height:52px;border-radius:14px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line)}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.y{background:var(--yel);color:#111;border-color:var(--yel)}
+.btn[disabled]{opacity:.4}
+/* result */
+.res{text-align:center;padding:30px 0 10px}
+.ring{width:150px;height:150px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:120px;height:120px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:34px;font-weight:800;line-height:1}
+.ring small{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.res h2{margin:6px 0 4px;font-size:28px}
+.res p{color:var(--mute);margin:0}
+.rlist{display:grid;gap:10px;margin-top:22px}
+.ritem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}
+.ritem img{width:100%;border-radius:10px;margin-bottom:8px}
+.ritem b{display:block;margin-bottom:6px}
+.ritem .y{color:var(--bad)}.ritem .g{color:var(--ok)}
+.ritem p{margin:4px 0;font-size:15px}
+.ritem .ex{color:var(--mute);white-space:pre-line;margin-top:8px}
+/* lightbox */
+#lb{position:fixed;inset:0;background:#000e;z-index:50;display:none;overflow:auto;touch-action:pinch-zoom}
+#lb.on{display:grid;place-items:center}
+#lb img{max-width:none;width:180vw;max-width:1600px}
+@media(orientation:landscape){#lb img{width:100vw}}
+#lb button{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;background:#fff;color:#000;font-size:26px;line-height:1}
+.loading{padding:60px 0;text-align:center;color:var(--mute)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mute);margin-top:16px}
+.search{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 14px;margin-top:12px}
+.hit{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.hit small{color:var(--mute)}
+mark{background:var(--yel);color:#111;border-radius:3px}
+@media(min-width:620px){.modes{grid-template-columns:repeat(4,minmax(0,1fr))}.mode.big{grid-column:span 2}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="loading">Загружаю вопросы…</div></div>
+<div id="lb" role="dialog" aria-label="Картинка крупно"><button id="lbx" aria-label="Закрыть">×</button><img alt=""></div>
+<script>
+{
+const TOPICS=["Общие положения и термины","Предупреждающие и запрещающие знаки","Предписывающие знаки и знаки особых предписаний","Информационные знаки, сервис и таблички","Дорожная разметка","Светофор и регулировщик","Аварийная сигнализация и буксировка","Начало движения и маневрирование","Расположение на проезжей части","Скорость движения","Обгон, опережение, встречный разъезд","Остановка и стоянка","Регулируемые перекрёстки","Нерегулируемые перекрёстки","Равнозначные дороги и трамвай","Пешеходы, остановки, ж/д переезды","Световые приборы и звуковые сигналы","Опознавательные знаки и неисправности","Безопасность и техника вождения","Первая помощь"];
+const EXAM_N=20,EXAM_MIN=20,EXAM_MAX_ERR=2,KEY='pdd-trainer-v1';
+const app=document.getElementById('app');
+let Q=[],V=[],TK=[],BY={},st=load(),run=null,tick=null;
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.s){s.rt=s.rt||{};delete s.tk;return s}}catch(e){}return{s:{},fav:[],ex:[],rt:{}}}
+let NT=0;
+const ticket=k=>TK[k-1].map(id=>Q[id-1]);
+let CL=null,clT=null,SYNC='local';
+function save(){st.u=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(CL){clearTimeout(clT);clT=setTimeout(push,1500)}}
+function push(){if(!CL)return;CL.set({j:JSON.stringify(st),u:st.u||Date.now()}).catch(()=>{})}
+async function cloud(){try{if(!window.claude||!claude.use)return;const [db,us]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!us)return;const id=await us.id();if(!id)return;
+ const ref=db.doc('data/users/'+id+'/progress');const snap=await ref.get();CL=ref;SYNC='cloud';
+ if(snap.exists){const r=snap.data();if((r.u||0)>(st.u||0)){try{const x=JSON.parse(r.j);if(x&&x.s){x.rt=x.rt||{};st=x;try{localStorage.setItem(KEY,r.j)}catch(e){}}}catch(e){}}else if((st.u||0)>(r.u||0))push()}
+ else if(Object.keys(st.s).length||st.ex.length||Object.keys(st.rt).length)push();
+ if(Q.length&&(!run||run.done))route()}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\[\[img:([\w.-]+)\|\d+\|\d+\]\]/g,(m,f)=>`<img data-k="${f}" alt="">`);
+const PK={};
+const pack=p=>PK[p]||(PK[p]=fetch('p/'+p+'.json').then(r=>r.json()).catch(e=>{delete PK[p];throw e}));
+function fill(root,qs){qs.forEach(q=>{if(q.p===undefined)return;pack(q.p).then(d=>{root.querySelectorAll('img[data-k]').forEach(im=>{const u=d[im.dataset.k];if(u&&!im.src){im.src=u}})}).catch(()=>{})})}
+const pimg=(q,a='')=>`<img data-k="${q.i}" alt="${a}">`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ic={
+ exam:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
+ topics:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+ marathon:'<svg viewBox="0 0 24 24"><path d="M4 20 10 4h4l6 16M12 8v2M12 13v2M12 18v1"/></svg>',
+ err:'<svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17v.5"/></svg>',
+ fav:'<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+ search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+ tick:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+ back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'};
+const learned=id=>{const r=st.s[id];return r&&r.l===1};
+const wrongIds=()=>Q.filter(q=>{const r=st.s[q.id];return r&&r.l===0}).map(q=>q.id);
+
+function home(){
+ stop();run=null;
+ const total=V.length,ok=V.filter(q=>learned(q.id)).length,bad=wrongIds().length;
+ const last=st.ex.slice(-1)[0];
+ app.innerHTML=`<header><div class="wrap">
+ <div class="brand"><div class="sign"><b>ПДД</b></div><div><h1>Экзамен ПДД</h1><p class="sub">${total} вопросов с объяснениями · билеты ОСТО, ноябрь 2024</p></div></div>
+ <div class="stats"><div class="stat"><b>${ok}</b><span>отвечено верно</span></div><div class="stat"><b>${bad}</b><span>ошибок в работе</span></div><div class="stat"><b>${last?last.r+'/'+EXAM_N:'—'}</b><span>последний экзамен</span></div></div>
+ <div class="bar"><i style="width:${ok/total*100}%;background:#3ccf86"></i><i style="width:${bad/total*100}%;background:#ff6b6b"></i></div>
+ </div></header>
+ <main class="wrap">
+ <div class="modes">
+  <button class="mode big" data-go="exam"><span class="ico">${ic.exam}</span><span><h3>Сдать экзамен</h3><p>${EXAM_N} вопросов, по одному из каждой темы · ${EXAM_MIN} минут · можно ошибиться не больше ${EXAM_MAX_ERR} раз</p></span></button>
+  <button class="mode big tk" data-go="tickets"><span class="ico">${ic.tick}</span><span><h3>Билеты</h3><p>${NT} настоящих билетов ОСТО · решено ${Object.keys(st.rt).length} · сдано ${Object.values(st.rt).filter(x=>x.e<=EXAM_MAX_ERR).length}</p></span></button>
+  <button class="mode" data-go="mist"><span class="ico">${ic.err}</span><h3>Мои ошибки</h3><p>${bad?bad+' '+pl(bad,'вопрос','вопроса','вопросов')+' на повтор':'Пока ошибок нет'}</p></button>
+  <button class="mode" data-go="mar"><span class="ico">${ic.marathon}</span><h3>Марафон</h3><p>Все вопросы подряд в случайном порядке</p></button>
+  <button class="mode" data-go="new"><span class="ico">${ic.topics}</span><h3>Новые вопросы</h3><p>${V.filter(q=>!st.s[q.id]).length} ещё не решали</p></button>
+  <button class="mode" data-go="fav"><span class="ico">${ic.fav}</span><h3>Избранное</h3><p>${st.fav.length} ${pl(st.fav.length,'вопрос','вопроса','вопросов')} со звёздочкой</p></button>
+   </div>
+ <button class="mode srch" data-go="find"><span class="ico">${ic.search}</span><span>Найти вопрос по слову или номеру пункта</span></button>
+ <h2>Темы</h2>
+ <div class="topics">${TOPICS.map((t,i)=>{const qs=BY[i+1]||[],o=qs.filter(q=>learned(q.id)).length,b=qs.filter(q=>st.s[q.id]&&st.s[q.id].l===0).length;
+  return `<button class="topic" data-topic="${i+1}"><span class="num">${i+1}</span><span><b>${t}</b><small>${qs.length} ${pl(qs.length,'вопрос','вопроса','вопросов')}${b?' · ошибок: '+b:''}</small><span class="tbar"><i style="width:${o/qs.length*100}%;background:var(--ok)"></i><i style="width:${b/qs.length*100}%;background:var(--bad)"></i></span></span><span class="pct">${Math.round(o/qs.length*100)}%</span></button>`}).join('')}</div>
+ <p class="note">${SYNC==='cloud'?'Прогресс сохраняется в вашем аккаунте Claude и виден на любом устройстве.':'Прогресс сохраняется в этом браузере на этом устройстве. Чтобы он не терялся, всегда открывайте сайт в одном и том же браузере и не очищайте его данные.'} Названия тем даны по содержанию вопросов. <button class="danger" id="reset">Сбросить прогресс</button></p>
+ </main>`;
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ app.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>go('t'+b.dataset.topic));
+ let armed=false;document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Нажмите ещё раз, чтобы стереть всё';return}st={s:{},fav:[],ex:[],rt:{}};save();home()};
+ scrollTo(0,0);
+}
+function pl(n,a,b,c){n=Math.abs(n)%100;const d=n%10;return n>10&&n<20?c:d>1&&d<5?b:d===1?a:c}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+
+function route(){
+ const h=location.hash.slice(1);
+ if(!Q.length)return;
+ if(h==='exam')return startExam();
+ if(h==='mar')return startTrain('Марафон',shuffle(V));
+ if(h==='new')return startTrain('Новые вопросы',shuffle(V.filter(q=>!st.s[q.id])));
+ if(h==='mist')return startTrain('Мои ошибки',shuffle(wrongIds().map(i=>Q[i-1])),true);
+ if(h==='fav')return startTrain('Избранное',st.fav.map(i=>Q[i-1]));
+ if(h==='find')return find();
+ if(h==='tickets')return tickets();
+ const b=h.match(/^b(\d+)$/);if(b&&+b[1]>=1&&+b[1]<=NT)return startExam(+b[1]);
+ const m=h.match(/^t(\d+)$/);if(m&&BY[m[1]])return startTrain('Тема '+m[1]+'. '+TOPICS[m[1]-1],BY[m[1]].slice());
+ home();
+}
+
+function startTrain(title,list,mist){
+ stop();
+ if(!list.length){app.innerHTML=top(title)+`<main class="wrap"><div class="empty">${mist?'Ошибок нет. Решайте темы или экзамен, и вопросы с ошибками появятся здесь.':'Здесь пока пусто.'}</div></main>`;bindTop();return}
+ run={mode:'train',title,list,i:0,a:{},mist};show();
+}
+function startExam(tk){
+ stop();tk=typeof tk==='number'?tk:undefined;
+ const list=tk?ticket(tk):TOPICS.map((t,i)=>{const qs=BY[i+1];return qs[Math.random()*qs.length|0]});
+ run={mode:'exam',tk,title:tk?'Билет '+tk:'Экзамен',list,i:0,a:{},end:Date.now()+EXAM_MIN*60000};list.forEach(q=>q.p!==undefined&&pack(q.p).catch(()=>{}));
+ tick=setInterval(()=>{const el=document.getElementById('tm');const left=run.end-Date.now();if(left<=0){finish();return}if(el){el.textContent=fmt(left);el.classList.toggle('low',left<120000)}},500);
+ show();
+}
+function stop(){if(tick){clearInterval(tick);tick=null}}
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return (s/60|0)+':'+String(s%60).padStart(2,'0')};
+const top=(t,right='')=>`<div class="qtop"><div class="wrap"><button class="back" id="bk" aria-label="Назад">${ic.back}</button><div class="qtitle">${esc(t)}</div>${right}</div>${run&&run.list?`<div class="prog"><i style="width:${(Object.keys(run.a).length/run.list.length*100)}%"></i></div>`:''}</div>`;
+function bindTop(){document.getElementById('bk').onclick=()=>{if(run&&run.mode==='exam'&&!run.done&&Object.keys(run.a).length&&!run.armed){run.armed=true;const b=document.getElementById('bk');b.parentNode.querySelector('.qtitle').textContent='Нажмите ещё раз, чтобы выйти';return}go(run&&run.tk?'tickets':'')}}
+
+function show(){
+ const r=run,q=r.list[r.i],ex=r.mode==='exam',given=r.a[q.id],answered=given!==undefined;
+ const reveal=answered&&!ex;
+ const right=ex?`<span class="timer" id="tm">${fmt(r.end-Date.now())}</span>`:`<span class="timer">${r.i+1}/${r.list.length}</span>`;
+ const dots=ex?`<div class="dots">${r.list.map((x,i)=>`<button class="dot${i===r.i?' cur':''}${r.a[x.id]!==undefined?' ans':''}" data-i="${i}">${i+1}</button>`).join('')}</div>`:'';
+ const isFav=st.fav.includes(q.id);
+ app.innerHTML=top(r.title,right)+`<main class="wrap">${dots}<div class="qcard">
+ ${q.i?`<button class="pic" id="pic" style="aspect-ratio:${q.r}">${pimg(q,"Ситуация к вопросу")}<span class="zoom">Увеличить</span></button>`:''}
+ <div class="meta"><span>Тема ${q.t} · вопрос № ${q.id}</span><button class="fav${isFav?' on':''}" id="fv" aria-pressed="${isFav}">${ic.fav}${isFav?'В избранном':'В избранное'}</button></div>
+ <p class="qtext">${rich(q.q)}</p>
+ <div class="ans">${q.a.map((a,i)=>{let c='';if(reveal){if(i===q.c)c=' ok';else if(i===given)c=' no'}else if(ex&&i===given)c=' sel';
+  return `<button class="opt${c}" data-a="${i}"${reveal||(ex&&answered)?' disabled':''}><span class="k">${i+1}</span><span>${rich(a)}</span></button>`}).join('')}</div>
+ ${reveal?`<div class="expl${given===q.c?'':' no'}"><h4>${given===q.c?'Верно':'Неверно. Правильный ответ: '+(q.c+1)}</h4>${q.e?`<p>${rich(q.e)}</p>`:''}</div>`:''}
+ </div>
+ <div class="nav">${r.i>0?'<button class="btn" id="pv">Назад</button>':''}${ex?(Object.keys(r.a).length===r.list.length?'<button class="btn y" id="fin">Завершить экзамен</button>':`<button class="btn pri" id="nx">${answered?'Дальше':'Пропустить'}</button>`):(answered?`<button class="btn pri" id="nx">${r.i+1<r.list.length?'Дальше':'Готово'}</button>`:'')}</div>
+ </main>`;
+ bindTop();
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.a));
+ app.querySelectorAll('.dot').forEach(b=>b.onclick=()=>{r.i=+b.dataset.i;show()});
+ const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+ on('pv',()=>{r.i--;show()});
+ on('nx',next);on('fin',finish);
+ on('pic',()=>{const lb=document.getElementById('lb');pack(q.p).then(d=>{lb.querySelector('img').src=d[q.i]});lb.classList.add('on')});
+ on('fv',()=>{const k=st.fav.indexOf(q.id);k<0?st.fav.push(q.id):st.fav.splice(k,1);save();show()});
+ const d=app.querySelector('.dot.cur');if(d)d.scrollIntoView({block:'nearest',inline:'center'});
+ if(reveal){const e=app.querySelector('.expl');e&&e.scrollIntoView({block:'nearest',behavior:'smooth'})}else scrollTo(0,0);
+ fill(app,[q]);const n=r.list[r.i+1];if(n&&n.p!==undefined)pack(n.p).catch(()=>{});
+}
+function pick(i){
+ const r=run,q=r.list[r.i];if(r.a[q.id]!==undefined)return;
+ r.a[q.id]=i;
+ if(r.mode==='train'){const s=st.s[q.id]||{ok:0,no:0};i===q.c?s.ok++:s.no++;s.l=i===q.c?1:0;st.s[q.id]=s;save();show()}
+ else{show();setTimeout(()=>{if(run===r&&!r.done&&r.list[r.i].id===q.id){const nx=r.list.findIndex((x,j)=>j>r.i&&r.a[x.id]===undefined);if(nx>0){r.i=nx;show()}else{const any=r.list.findIndex(x=>r.a[x.id]===undefined);if(any>=0){r.i=any;show()}}}},350)}
+}
+function next(){const r=run;if(r.mode==='exam'){const nx=r.list.findIndex((x,j)=>j>r.i&&r.a[x.id]===undefined);const any=r.list.findIndex(x=>r.a[x.id]===undefined);r.i=nx>0?nx:any>=0?any:Math.min(r.i+1,r.list.length-1);return show()}
+ if(r.i+1<r.list.length){r.i++;show()}else summary()}
+function summary(){
+ const r=run,qs=r.list.filter(q=>r.a[q.id]!==undefined),ok=qs.filter(q=>r.a[q.id]===q.c).length;
+ app.innerHTML=top(r.title)+`<main class="wrap"><div class="res"><div class="ring" style="--p:${qs.length?ok/qs.length*100:0};--c:var(--ok)"><div>${ok}/${qs.length}<small>верно</small></div></div><h2>Блок пройден</h2><p>Неверные ответы попали в «Мои ошибки».</p></div><div class="nav"><button class="btn" id="hm">На главную</button><button class="btn pri" id="ag">Ещё раз</button></div></main>`;
+ bindTop();document.getElementById('hm').onclick=()=>go('');document.getElementById('ag').onclick=route;
+}
+function finish(){
+ const r=run;if(!r||r.done)return;r.done=true;stop();
+ const err=r.list.filter(q=>r.a[q.id]!==q.c),ok=r.list.length-err.length,pass=err.length<=EXAM_MAX_ERR,used=EXAM_MIN*60000-Math.max(0,r.end-Date.now());
+ r.list.forEach(q=>{if(r.a[q.id]===undefined)return;const s=st.s[q.id]||{ok:0,no:0};r.a[q.id]===q.c?s.ok++:s.no++;s.l=r.a[q.id]===q.c?1:0;st.s[q.id]=s});
+ if(r.tk){const o=st.rt[r.tk];st.rt[r.tk]={e:err.length,b:o?Math.min(o.b,err.length):err.length,n:(o?o.n:0)+1,d:Date.now()}}else{st.ex.push({d:Date.now(),r:ok});st.ex=st.ex.slice(-50)}save();
+ app.innerHTML=top(r.tk?'Билет '+r.tk+': результат':'Результат экзамена')+`<main class="wrap"><div class="res"><div class="ring" style="--p:${ok/r.list.length*100};--c:${pass?'var(--ok)':'var(--bad)'}"><div>${ok}/${r.list.length}<small>верно</small></div></div>
+ <h2>${r.tk?(pass?'Билет сдан':'Билет не сдан'):(pass?'Экзамен сдан':'Экзамен не сдан')}</h2><p>${err.length?`Ошибок: ${err.length} (допускается ${EXAM_MAX_ERR})`:'Без единой ошибки'} · время ${fmt(used)}</p></div>
+ ${err.length?`<h2>Разбор ошибок</h2><div class="rlist">${err.map(q=>{const g=r.a[q.id];return `<div class="ritem">${q.i?pimg(q):''}<b>${rich(q.q)}</b>${g===undefined?'<p class="y">Нет ответа</p>':`<p class="y">Ваш ответ: ${rich(q.a[g])}</p>`}<p class="g">Правильно: ${rich(q.a[q.c])}</p>${q.e?`<p class="ex">${rich(q.e)}</p>`:''}</div>`}).join('')}</div>`:''}
+ <div class="nav">${r.tk?`<button class="btn" id="hm">Все билеты</button>${r.tk<NT?'<button class="btn pri" id="ag">Билет '+(r.tk+1)+'</button>':''}`:'<button class="btn" id="hm">На главную</button><button class="btn pri" id="ag">Новый экзамен</button>'}</div></main>`;
+ bindTop();fill(app,err);document.getElementById('hm').onclick=()=>go(r.tk?'tickets':'');const ag=document.getElementById('ag');if(ag)ag.onclick=()=>r.tk?go('b'+(r.tk+1)):startExam();scrollTo(0,0);
+}
+function tickets(){
+ stop();run=null;
+ const done=Object.keys(st.rt).length,ok=Object.values(st.rt).filter(x=>x.e<=EXAM_MAX_ERR).length,perf=Object.values(st.rt).filter(x=>x.e===0).length;
+ app.innerHTML=top('Билеты')+`<main class="wrap"><div class="tsum"><span><b>${done}</b> из ${NT} решено</span><span><b>${ok}</b> сдано</span><span><b>${perf}</b> без ошибок</span></div>
+ <p class="note" style="margin-top:8px">Это 55 настоящих билетов ОСТО: те же 20 вопросов, в том же порядке и с теми же картинками, что в официальных файлах. 20 минут, билет сдан, если ошибок не больше ${EXAM_MAX_ERR}.</p>
+ <div class="tgrid">${Array.from({length:NT},(_,i)=>{const k=i+1,x=st.rt[k];const c=x?(x.e<=EXAM_MAX_ERR?' ok':' no'):'';const t=!x?'не решён':x.e===0?'без ошибок':'ошибок: '+x.e;return `<button class="tk1${c}" data-k="${k}"><b>${k}</b><small>${t}</small></button>`}).join('')}</div></main>`;
+ bindTop();app.querySelectorAll('.tk1').forEach(b=>b.onclick=()=>go('b'+b.dataset.k));scrollTo(0,0);
+}
+function find(){
+ stop();run=null;
+ app.innerHTML=top('Поиск')+`<main class="wrap"><input class="search" id="sq" type="search" placeholder="Например: обгон, трамвай, 3.27" autocomplete="off"><div id="hits"></div></main>`;
+ bindTop();const inp=document.getElementById('sq'),out=document.getElementById('hits');inp.focus();
+ inp.oninput=()=>{const v=inp.value.trim().toLowerCase();if(v.length<2){out.innerHTML='';return}
+  const hs=V.filter(q=>(q.q+' '+q.a.join(' ')+' '+q.e).toLowerCase().includes(v)).slice(0,60);
+  const re=new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+  out.innerHTML=hs.length?hs.map(q=>`<button class="hit" data-id="${q.id}">${esc(q.q).replace(re,m=>`<mark>${m}</mark>`)}<br><small>Тема ${q.t} · № ${q.id}</small></button>`).join(''):'<div class="empty">Ничего не нашлось</div>';
+  out.querySelectorAll('.hit').forEach(b=>b.onclick=()=>{run={mode:'train',title:'Поиск: '+inp.value,list:hs,i:hs.findIndex(x=>x.id==b.dataset.id),a:{}};show()})};
+}
+document.getElementById('lbx').onclick=()=>document.getElementById('lb').classList.remove('on');
+document.getElementById('lb').onclick=e=>{if(e.target.id==='lb')e.currentTarget.classList.remove('on')};
+addEventListener('keydown',e=>{if(!run||run.done||e.target.tagName==='INPUT')return;const n=+e.key;const q=run.list&&run.list[run.i];if(q&&n>=1&&n<=q.a.length)pick(n-1);else if(e.key==='Enter'||e.key==='ArrowRight'){const b=document.getElementById('nx')||document.getElementById('fin');b&&b.click()}else if(e.key==='ArrowLeft'){const b=document.getElementById('pv');b&&b.click()}else if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+addEventListener('hashchange',route);
+Promise.all([fetch('questions.json').then(r=>r.json()),fetch('tickets.json').then(r=>r.json())]).then(([d,t])=>{Q=d;TK=t;NT=t.length;V=d.filter(q=>!q.h);V.forEach(q=>(BY[q.t]=BY[q.t]||[]).push(q));route();cloud()}).catch(()=>{app.innerHTML='<div class="loading">Не удалось загрузить вопросы. Обновите страницу.</div>'});
+}
+</script>
+</body>
+</html>
